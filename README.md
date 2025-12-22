@@ -1,3 +1,4 @@
+[voir le resultat en ligne](https://vatsu-tech.github.io/astuces_web/)
 # ConsoleTeacher – Projet pédagogique
 
 Ce projet montre comment utiliser la console JavaScript / TypeScript
