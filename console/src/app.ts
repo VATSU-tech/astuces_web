@@ -1,76 +1,149 @@
- 
-console.log(
-  "%c⚠️ Attention !",
-  "color: red; font-size: 30px; font-weight: bold;"
-);
-console.log( 
-  "%cCette console est destinée aux développeurs. Ne copiez/collez pas de code ici si vous ne savez pas ce que vous faites.",
-  "color: gray; font-size: 16px;"
-);  
+/* =====================================================
+   CONSOLE TOOLKIT – Démonstration avancée
+   ===================================================== */
+
+/* ---------- 1. Avertissement développeur ---------- */
+function showSecurityWarning(): void {
+  console.clear();
+
   console.log(
-    "%c⚠️ Attention !",
-    "color: red; font-size: 30px; font-weight: bold;"
+    "%c⚠️ ATTENTION DÉVELOPPEUR !",
+    "color: red; font-size: 28px; font-weight: bold;"
   );
+
   console.log(
-    "%cCette console est destinée aux développeurs. Ne copiez/collez pas de code ici si vous ne savez pas ce que vous faites.",
+    "%cCette console est réservée aux développeurs.\nNe copiez/collez jamais du code ici sans en comprendre l’impact.",
     "color: gray; font-size: 16px;"
-  ); 
-
-  console.log("%cMessage stylé", "color: green; font-size: 20px; font-weight: bold;");
-
-  console.table([{ nom: "Alice", âge: 25 }, { nom: "Bob", âge: 30 }]);
-
-console.group("Détails");
-console.log("Ligne 1");
-console.log("Ligne 2");
-console.groupEnd();
-
-function maFonction() {
-  console.trace("Ici, on voit d'où vient cet appel");
+  );
 }
-maFonction();
 
-console.time("chargement");
-// du code...
-console.timeEnd("chargement");
+/* ---------- 2. Logs stylés ---------- */
+function styledLogs(): void {
+  console.log(
+    "%c✔ Application chargée avec succès",
+    "color: green; font-size: 18px; font-weight: bold;"
+  );
 
-console.count("Appel");
-console.count("Appel");
+  console.log(
+    "%cℹ Mode développement actif",
+    "color: blue; font-size: 14px;"
+  );
 
-const obj = { nom: "Site", version: "1.0" };
-console.dir(obj);
+  console.log(
+    "%c⚠ Avertissement : données de test",
+    "color: orange; font-size: 14px;"
+  );
 
-console.log(
-  "%c⚠️ Attention développeur !",
-  "color: red; font-size: 24px; font-weight: bold;"
-);
-console.log(
-  "%cNe collez pas de code ici si vous ne savez pas ce que vous faites.",
-  "color: gray; font-size: 16px;"
-);
+  console.error("❌ Exemple d’erreur simulée");
+}
 
-// Démarrer un chrono
-console.time("Traitement");
+/* ---------- 3. Données et console.table ---------- */
+interface User {
+  id: number;
+  nom: string;
+  role: string;
+}
 
-// Simuler des données (ex : utilisateurs)
-const users = [
-  { id: 1, nom: "Alice", role: "Admin" },
-  { id: 2, nom: "Bob", role: "Modérateur" },
-  { id: 3, nom: "Charlie", role: "Utilisateur" },
-];
+function showUsersTable(): User[] {
+  const users: User[] = [
+    { id: 1, nom: "Alice", role: "Admin" },
+    { id: 2, nom: "Bob", role: "Modérateur" },
+    { id: 3, nom: "Charlie", role: "Utilisateur" },
+  ];
 
-// Affichage en tableau
-console.table(users);
+  console.table(users);
+  return users;
+}
 
-// Regrouper des infos
-console.group("Analyse des rôles");
-users.forEach((u) => {
-  console.log(`Utilisateur u.nom est{u.role}`);
-});
-console.groupEnd();
+/* ---------- 4. Groupes et hiérarchie ---------- */
+function analyseUsers(users: User[]): void {
+  console.group("🔍 Analyse des utilisateurs");
 
-// Mesure du temps
-console.timeEnd("Traitement");
+  users.forEach((u) => {
+    console.group(`Utilisateur #${u.id}`);
+    console.log("Nom :", u.nom);
+    console.log("Rôle :", u.role);
 
-// Compteur de test
-console.count("Chargement console");
+    if (u.role === "Admin") {
+      console.warn("⚠ Privilèges élevés");
+    }
+
+    console.groupEnd();
+  });
+
+  console.groupEnd();
+}
+
+/* ---------- 5. Chronométrage de performances ---------- */
+function performanceTest(): void {
+  console.time("⏱ Traitement lourd");
+
+  let total = 0;
+  for (let i = 0; i < 1_000_000; i++) {
+    total += i;
+  }
+
+  console.timeEnd("⏱ Traitement lourd");
+}
+
+/* ---------- 6. Compteurs ---------- */
+function callCounter(): void {
+  console.count("📦 Fonction appelée");
+  console.count("📦 Fonction appelée");
+  console.count("📦 Fonction appelée");
+}
+
+/* ---------- 7. Traces d’exécution ---------- */
+function traceExample(): void {
+  function levelOne() {
+    levelTwo();
+  }
+
+  function levelTwo() {
+    console.trace("📍 Trace d’appel");
+  }
+
+  levelOne();
+}
+
+/* ---------- 8. Inspection avancée ---------- */
+function inspectObjects(): void {
+  const config = {
+    app: "Console Demo",
+    version: "1.0.0",
+    debug: true,
+    features: ["logs", "tables", "groups", "timers"],
+  };
+
+  console.dir(config);
+}
+
+/* ---------- 9. Assertions ---------- */
+function assertions(): void {
+  const isLoggedIn = false;
+
+  console.assert(isLoggedIn, "❌ Utilisateur non connecté !");
+}
+
+/* ---------- 10. Lancement global ---------- */
+function runConsoleDemo(): void {
+  showSecurityWarning();
+  styledLogs();
+
+  const users = showUsersTable();
+  analyseUsers(users);
+
+  performanceTest();
+  callCounter();
+  traceExample();
+  inspectObjects();
+  assertions();
+
+  console.log(
+    "%c🚀 Fin de la démonstration console",
+    "color: purple; font-size: 18px; font-weight: bold;"
+  );
+}
+
+/* Exécution */
+runConsoleDemo();
